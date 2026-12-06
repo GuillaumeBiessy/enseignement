@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supports d’enseignement</title><style>@font-face{font-family:"LP Titre";font-weight:700;
+  src:local("Tw Cen MT Condensed Extra Bold"),local("TwCenMT-CondensedExtraBold")}
+:root{
+  --c-principal:#00225D; --c-accent:#008851; --c-second:#007194; --c-negatif:#940071;
+  --c-question:#245FDD; --c-avertissement:#ED7F10; --c-avertissement-texte:#A65A0B;
+  --c-vif:#00E3A6; --c-code:#940071; --texte-discret:#8C8E91;
+  --plein:#00225D; --sur-plein:#FFFFFF; --fond-page:#FFFFFF; --texte:#00225D; --texte-fort:#000000;
+  --texte-second:#5F6368; --trait:#D0D0D0; --fond-libelle:#F2F2F2; --fond-carte:#F4F6F9;
+  --fond-accent:#E8F4EE; --fond-avertissement:#FDF1E6; --fond-second:#E6F1F4;
+  --fond-negatif:#F6EAF3; --fond-question:#E9EFFC; --fond-principal:#EEF0F5;
+  --fond-schema:#FFFFFF;
+  --dose-bande-principal:30%;
+  --police-titre:"LP Titre","Tw Cen MT Condensed","Arial Narrow",sans-serif;
+  --police-corps:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+  --police-mono:Consolas,"Cascadia Mono","Courier New",monospace;
+  --puce-1:"➤"; --puce-2:"★"; --puce-3:"❖";
+  --c-puce-1:#008851; --c-puce-2:#007194; --c-puce-3:#940071;
+  --police-puces:"Segoe UI Symbol","Arial Unicode MS","DejaVu Sans",sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--fond-page);color:var(--texte);font-family:var(--police-corps);font-size:18px;
+  line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding:48px 32px 88px}
+header.cover{border-left:5px solid var(--c-accent);padding:6px 0 6px 24px;margin-bottom:36px}
+header.cover .titre-ligne{display:flex;justify-content:space-between;align-items:center;gap:32px;
+  margin:0 0 10px}
+header.cover .kicker{font-family:var(--police-titre);font-weight:700;font-size:19px;
+  letter-spacing:.02em;color:var(--c-second);margin-bottom:4px}
+h1{font-family:var(--police-titre);font-weight:700;color:var(--c-principal);font-size:42px;
+  line-height:1.08;margin:0 0 10px;letter-spacing:.2px;text-wrap:balance}
+header.cover h1{margin:0}
+header.cover .lede{color:var(--texte);font-size:19.5px;line-height:1.5;max-width:860px;margin:0}
+header.cover .meta{color:var(--texte-discret);font-size:13.5px;margin-top:12px}
+.logo{flex:0 0 auto}
+.logo img{width:100%;height:auto;display:block}
+header.cover .logo{width:150px}
+nav.toc{background:var(--fond-page);border:1px solid var(--trait);border-left:5px solid var(--c-principal);
+  border-radius:0 8px 8px 0;padding:22px 28px;margin:0 0 48px;font-size:18px;color:var(--c-principal)}
+nav.toc .toc-titre{font-family:var(--police-titre);font-weight:700;font-size:24px;margin:0 0 6px}
+nav.toc .part{display:block;margin:16px 0 4px;font-family:var(--police-titre);font-weight:700;
+  font-size:19px;letter-spacing:.02em;color:var(--c-second)}
+nav.toc ol{margin:0;padding-left:26px}
+nav.toc li{margin:4px 0;padding-left:2px}
+nav.toc li::marker{color:var(--c-accent);font-weight:700}
+nav.toc a{color:var(--c-principal);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+.parthead{margin:64px 0 12px;padding:18px 24px;border-radius:8px;background:var(--plein);
+  color:var(--sur-plein)}
+.parthead .lab{display:block;font-family:var(--police-titre);font-size:19px;font-weight:700;
+  letter-spacing:.02em;color:var(--c-vif);margin-bottom:2px}
+.parthead .titre{font-family:var(--police-titre);font-weight:700;font-size:30px;line-height:1.15}
+.parthead .ph-sub{display:block;font-size:15px;margin-top:4px;opacity:.92}
+h2{font-family:var(--police-titre);font-weight:700;color:var(--c-principal);font-size:29px;line-height:1.2;
+  margin:52px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--c-accent)}
+h2 .num{color:var(--c-accent);margin-right:12px}
+h3{font-family:var(--police-titre);font-weight:700;color:var(--c-second);font-size:22px;
+  line-height:1.25;margin:30px 0 8px}
+h4{font-size:18px;font-weight:700;color:var(--c-principal);margin:20px 0 4px}
+p{margin:10px 0}
+strong,b{color:var(--c-principal);font-weight:700}
+a{color:var(--c-second)}
+ol{padding-left:24px;margin:10px 0}
+li{margin:5px 0}
+ul{list-style:none;padding-left:0;margin:10px 0}
+ul > li{position:relative;padding-left:1.5em}
+ul > li::before{content:var(--puce-1);position:absolute;left:.1em;top:0;color:var(--c-puce-1);
+  font-family:var(--police-puces);font-size:.9em;line-height:1.78}
+ul ul{margin:4px 0}
+ul ul > li::before{content:var(--puce-2);color:var(--c-puce-2);font-size:.85em;line-height:1.88}
+ul ul ul > li::before{content:var(--puce-3);color:var(--c-puce-3);font-size:.85em;line-height:1.88}
+ol li::marker{color:var(--c-accent);font-weight:700}
+code{font-family:var(--police-mono);font-size:.88em;background:var(--fond-libelle);color:var(--c-code);
+  padding:1px 5px;border-radius:3px;white-space:nowrap}
+pre{font-family:var(--police-mono);font-size:14px;line-height:1.45;background:var(--fond-libelle);
+  color:var(--texte);border:1px solid var(--trait);border-radius:4px;padding:12px 14px;
+  overflow-x:auto;margin:10px 0 16px}
+pre code{font-size:inherit;background:none;color:inherit;padding:0;border-radius:0;white-space:pre}
+.small{font-size:15px;color:var(--texte-second)}
+.wrap > ol:not([class]) > li{padding-left:2px}
+@media (min-width:721px){.wrap > p,.wrap > ul li,.wrap > ol li{text-align:justify;hyphens:auto}}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:auto;max-width:100%;margin:0 auto;font-size:16px}
+table.fit{table-layout:auto}
+col{width:auto !important}
+th,td{border:1px solid var(--trait);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--plein);color:var(--sur-plein);font-family:var(--police-titre);font-weight:700;
+  font-size:17px;letter-spacing:.2px}
+th.sous{font-size:15px;font-weight:400}
+td{color:var(--texte)}
+thead th:empty{background:transparent;border-top-style:hidden;border-left-style:hidden}
+td.lib,td.tot{font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+td.c,th.c{text-align:center}
+tr.total td{background:var(--plein);color:var(--sur-plein);font-weight:700;border-color:var(--plein)}
+.callout{margin:16px 0;border:1px solid var(--c);border-radius:6px;overflow:hidden;
+  color:var(--texte);font-size:17px;--c:var(--c-principal);--cf:var(--fond-principal);
+  --dose:var(--dose-bande-principal,12%);
+  --cfb:color-mix(in srgb,var(--c) var(--dose),var(--cf));background:var(--cf)}
+.callout .ct{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 12px;background:var(--cfb);
+  font-family:var(--police-titre);font-weight:700;font-size:17px;color:var(--c)}
+.callout .ct svg{width:22px;height:22px;flex:0 0 auto}
+.callout svg *{stroke-linecap:round !important;stroke-linejoin:round !important}
+.callout svg .plein{fill:currentColor}
+.callout svg .signe{stroke:var(--fond-page);stroke-width:2.6}
+.callout .cb{padding:10px 16px}
+.callout .cb > :first-child{margin-top:0}
+.callout .cb > :last-child{margin-bottom:0}
+.callout.piste,.callout.definition,.callout.ecart,.callout.question,.callout.attention{--dose:12%}
+.callout.piste{--c:var(--c-accent);--cf:var(--fond-accent)}
+.callout.definition{--c:var(--c-second);--cf:var(--fond-second)}
+.callout.ecart{--c:var(--c-negatif);--cf:var(--fond-negatif)}
+.callout.question{--c:var(--c-question);--cf:var(--fond-question)}
+.callout.attention{--c:var(--c-avertissement-texte);--cf:var(--fond-avertissement);
+  border-color:var(--c-avertissement)}
+.callout.court{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:var(--cf);
+  border-width:0 0 0 4px;border-radius:0 6px 6px 0}
+.callout.court > svg{width:22px;height:22px;flex:0 0 auto;color:var(--c)}
+.callout.court .cb{padding:0}
+.reg{margin:16px 0;padding:12px 18px;border-radius:0 6px 6px 0;background:var(--plein);
+  color:var(--sur-plein);font-weight:700;font-size:17px;border-left:4px solid var(--c-vif)}
+.reg .src{display:block;margin-top:6px;font-size:13.5px;font-weight:400;color:var(--c-vif)}
+.eqrow{display:flex;align-items:center;gap:16px;margin:18px 0;color:var(--texte)}
+.eqbody{flex:1 1 auto;min-width:0}
+.eqnum{flex:0 0 48px;text-align:right;color:var(--c-second);font-size:16px;font-weight:700}
+.formule{overflow-x:auto;padding:6px 2px}
+.formule svg{display:block;margin:0 auto}
+.formule.inline{display:inline;padding:0}
+.formule.inline svg{display:inline-block;vertical-align:middle;margin:0}
+.pastille{display:inline-block;font-family:var(--police-titre);font-weight:700;font-size:1em;
+  letter-spacing:.02em;line-height:1.15;padding:0 8px;border-radius:999px;white-space:nowrap;
+  vertical-align:baseline;border:1.5px solid currentColor}
+.pastille.ko{color:var(--c-negatif);background:var(--fond-negatif)}
+.pastille.ok{color:var(--c-accent);background:var(--fond-accent)}
+.pastille.hyp{color:var(--c-avertissement-texte);background:var(--fond-avertissement)}
+.pastille.conv{color:var(--c-question);background:var(--fond-question)}
+.pastille.par{color:var(--c-accent);background:var(--fond-accent)}
+.pastille.ref{color:var(--c-principal);background:var(--fond-principal)}
+.pastille.don{color:var(--c-second);background:var(--fond-second)}
+.chaine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+  margin:18px 0;padding:12px 14px;background:var(--fond-carte);border-radius:8px}
+.chaine .etape{background:var(--plein);color:var(--sur-plein);font-weight:700;font-size:15.5px;
+  border-radius:999px;padding:4px 13px;white-space:nowrap}
+.chaine .fleche{color:var(--c-accent);font-weight:700}
+figure.schema{margin:24px auto;text-align:center;max-width:min(1120px,96vw)}
+figure.schema img{display:block;margin:0 auto;max-width:100%;height:auto;
+  border:1px solid var(--trait);border-radius:6px;padding:8px;background:var(--fond-schema)}
+figure.schema-svg .cadre{overflow-x:auto;border:1px solid var(--trait);border-radius:6px;padding:8px;
+  background:var(--fond-schema)}
+figure.schema-svg svg{display:block;margin:0 auto}
+figure.schema figcaption{margin-top:8px;font-size:15px;color:var(--texte-second);text-align:center}
+figure.schema figcaption b{color:var(--c-second)}
+footer{margin-top:72px;padding-top:16px;border-top:2px solid var(--c-principal);display:flex;
+  justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--texte-discret)}
+footer .logo{width:110px}
+.retour-libelle{display:block;margin:14px 0 4px;font-size:15px;font-weight:600;color:var(--c-second)}
+textarea.retour{display:block;box-sizing:border-box;width:100%;min-height:64px;margin:12px 0 22px;
+  padding:9px 11px;font:inherit;font-size:16px;color:var(--texte);background:var(--fond-question);
+  border:1px solid var(--trait);border-left:4px solid var(--c-question);border-radius:6px;resize:vertical}
+textarea.retour:focus{outline:2px solid var(--c-question);outline-offset:-1px}
+.retours-barre{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:9px 14px;background:var(--fond-page);color:var(--texte);border:1px solid var(--trait);
+  border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:14px}
+.retours-barre .retours-compte{color:var(--texte-discret)}
+.retours-barre button{font:inherit;cursor:pointer;padding:6px 13px;border-radius:7px;
+  border:1px solid var(--trait);background:var(--fond-carte);color:var(--texte)}
+.retours-barre button.retours-valider{background:var(--plein);border-color:var(--plein);
+  color:var(--sur-plein);font-weight:600}
+#retours-statut.st-cache{color:var(--c-avertissement-texte)}
+#retours-statut.st-ok{color:var(--c-second);font-weight:600}
+#retours-statut.st-err{color:var(--c-negatif);font-weight:700}
+@media print{.retours-barre{display:none} textarea.retour{resize:none}}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .wrap{padding:28px 16px 64px}
+  header.cover{padding-left:16px}
+  header.cover .titre-ligne{flex-direction:column-reverse;align-items:flex-start;gap:14px}
+  header.cover .logo{width:110px}
+  h1{font-size:32px} h2{font-size:23px} h3{font-size:19px} .parthead .titre{font-size:24px}
+  footer{flex-direction:column}
+  .formule svg{max-width:none !important}
+  .eqrow{gap:8px} .eqnum{flex-basis:30px}
+}
+@media print{
+  body{font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  h2,h3,.parthead{break-after:avoid}
+  table,figure,.callout,.reg{break-inside:avoid}
+  .parthead,th,tr.total td,.reg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.compteurs{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 26px}
+.compteur{--c:var(--c-accent);min-width:150px;padding:12px 22px 13px 18px;background:var(--fond-page);
+  border:1px solid var(--trait);border-top:4px solid var(--c);border-radius:6px}
+.compteur b{display:block;font-family:var(--police-titre);font-size:2.2em;line-height:1.05;
+  color:var(--c);font-variant-numeric:tabular-nums}
+.compteur span{display:block;margin-top:5px;font-size:15.5px;color:var(--texte)}
+.compteur.principal{--c:var(--c-principal)}
+.compteur.second{--c:var(--c-second)}
+.compteur.question{--c:var(--c-question)}
+.compteur.avertissement{--c:var(--c-avertissement-texte)}
+.compteur.negatif{--c:var(--c-negatif)}
+@media print{.compteur{break-inside:avoid}}
+.bandeau-tableau{--c:var(--c-question);display:table;max-width:100%;margin:18px auto 22px}
+.bandeau-tableau-titre{font-family:var(--police-titre);font-weight:700;font-size:19px;
+  padding:7px 14px;border-radius:6px 6px 0 0;background:var(--c);color:var(--sur-plein)}
+.bandeau-tableau .scroll{margin:0}
+.bandeau-tableau table{margin:0}
+.bandeau-tableau.accent{--c:var(--c-accent)}
+.bandeau-tableau.second{--c:var(--c-second)}
+.bandeau-tableau.principal{--c:var(--c-principal)}
+@media print{.bandeau-tableau-titre{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="wrap"><header class="cover"><div class="titre-ligne"><h1>Supports d’enseignement</h1></div><p class="lede">Énoncés de TD et supports de cours, classés par école et par année.</p></header><h3 id="euria-2026-2027">EURIA 2026-2027</h3>
+<ul>
+<li><a href="EURIA_2627/td-mortalite/">TD — Construction d’une loi de mortalité d’expérience</a></li>
+</ul>
+</div><script>/* Coupure équilibrée des titres et des en-têtes de colonne (livrable-html).
+
+   Décision de l'utilisateur du 2026-11-07 (livrable-html/JOURNAL.md) : le titre de page,
+   les titres de section (h1, h2, h3) et les en-têtes de colonne (th) suivent la règle
+   commune de equilibrer-texte-court/scripts/equilibrage.py, appliquée par un script dans
+   la page, à la largeur de chaque écran.
+
+   Deux parties :
+   - le cœur (mots, coupeEquilibree) : copie de l'algorithme d'equilibrage.py, sans mode
+     additif. Les constantes de la règle (marque CONSTANTES ci-dessous) sont posées par
+     livrable_html.script_coupure() depuis le module Python : seul l'algorithme est
+     recopié. La copie se tient égale à l'original par
+     _preuves/equilibrage_parite_html_2026-11-07.py (Node, corpus commun) : tout
+     changement de la règle se reporte ici et se rejoue par cette preuve. Le cœur porte aussi la
+     recherche des largeurs de colonnes (rechercheLargeurs, critereF, hauteurTableau), tenue égale
+     à repartir de equilibrer-texte-court/scripts/largeurs.py par
+     _preuves/largeurs_parite_html_2026-12-01.py ;
+   - la pose dans la page : pour chaque élément que le navigateur passe à la ligne, le
+     nombre de lignes est celui du navigateur (jamais une ligne de plus, verdict du
+     2026-11-07), ou le plus petit qui tienne dans une colonne qu'un mot soudé élargit
+     (« 50 ans », revue du 2026-11-08) ; la coupe de la
+     règle à ce nombre de lignes est posée par <br>, l'élément en white-space:nowrap. Sans
+     coupe qui tienne, l'élément reste tel que le navigateur le rend. Les chaînes d'étapes (.chaine) suivent
+     la même règle, étape par étape (verdict du 2026-11-07, voir « Chaînes d'étapes » plus
+     bas). Recalculée quand la fenêtre change.
+   Avant les titres, les largeurs des colonnes de chaque tableau (« Largeurs des colonnes des
+   tableaux », plus bas) : les en-têtes se coupent ensuite dans leur colonne posée. */
+(function (racine) {
+'use strict';
+var FERMANTS = new Set(["!", "%", ")", ",", ".", ":", ";", "?", "]", "}", "»", "”", "…", "‰"]), FIN_DE_LIGNE = new Set(["+", "-", "/", "<", "=", ">", "±", "·", "×", "–", "—", "←", "→", "↔", "⇒", "−", "≈", "≠", "≤", "≥"]), OUVRANTS = new Set(["(", "[", "{", "«", "“"]);
+var FERMANTS_ET_FIN = new Set([...FERMANTS, ...FIN_DE_LIGNE]);
+var UNITES = new Set(["$", "Go", "Ko", "K€", "L", "M$", "Md€", "Mo", "M€", "an", "ans", "bp", "cm", "g", "h", "ha", "k$", "kg", "km", "k€", "m", "min", "mm", "ms", "pb", "pp", "pt", "px", "s", "t", "£", "°", "°C", "‰", "€"]), MOTS_OUTILS = new Set(["a", "an", "and", "at", "au", "aux", "avec", "by", "ce", "ces", "cet", "cette", "chez", "dans", "de", "des", "du", "en", "entre", "et", "for", "from", "in", "la", "le", "les", "leur", "leurs", "ne", "ni", "of", "on", "or", "ou", "par", "pour", "que", "qui", "sa", "sans", "ses", "son", "sous", "sur", "the", "to", "un", "une", "vers", "with", "à"]);
+var GROUPES = ["()", "[]", "{}", "«»", "“”"], INSECABLES = "\u00a0\u202f\u2007";
+var BANDE = 1.05, PARENTHESE = 1.2, EPS = 1e-06;
+var TRAIT_AVANT = 2, TRAIT_APRES = 3, COURTE = 2;
+var NOMBRE = new RegExp("^(?:\\(?[0-9]{1,3})$"), GROUPE = new RegExp("^(?:[0-9]{3}(?:[.,;:)]|$))");
+var CHIFFRE_FINAL = new RegExp("[0-9\u00b2\u00b3\u00b9\u2070\u2074-\u2079]$"), NUMERO = new RegExp("^(?:(?:[0-9]+(?:\\.[0-9]+)*\\.?|[A-Z][0-9]{0,2}\\.?|R[0-9]+))$");
+var DEPUIS = new Set(["depuis", "since"]), ANNEE = new RegExp("^(?:[0-9]{4})$");
+
+function enMinuscule(s) { return s.toLowerCase(); }
+
+// Le mot brut sans ses espaces insécables.
+function nu(x) { return [...x].filter(function (ch) { return INSECABLES.indexOf(ch) < 0; }).join(''); }
+
+function faitDe(x, signes) {
+  var y = [...nu(x)];
+  return y.length > 0 && y.every(function (ch) { return signes.has(ch); });
+}
+
+function sansFermantsFinaux(s) {
+  var c = [...s];
+  while (c.length && FERMANTS.has(c[c.length - 1])) c.pop();
+  return c.join('');
+}
+
+// Aucune coupe ne sépare les mots bruts brut[i-1] et brut[i] (equilibrage._soude).
+function soude(brut, i) {
+  var avant = brut[i - 1], apres = brut[i];
+  var a = [...nu(avant)], b = nu(apres);
+  var premier = [...b][0], dernier = a[a.length - 1];
+  if ((premier !== undefined && FERMANTS.has(premier)) || faitDe(apres, FIN_DE_LIGNE)
+      || (dernier !== undefined && OUVRANTS.has(dernier))) return true;
+  if (NOMBRE.test(avant) && GROUPE.test(apres)) return true;
+  if (CHIFFRE_FINAL.test(a.join('')) && UNITES.has(sansFermantsFinaux(b))) return true;
+  if (DEPUIS.has(enMinuscule(a.join(''))) && brut.length > 2 && ANNEE.test(sansFermantsFinaux(b))) return true;
+  var tete = NUMERO.test(nu(brut[0]));
+  if (i === 1 && (tete || faitDe(avant, FERMANTS_ET_FIN))) return true;
+  return i === 2 && tete && faitDe(avant, FIN_DE_LIGNE);
+}
+
+function mots(texte) {
+  var brut = texte.replace(/[\n\t\v]/g, ' ').split(' ').filter(function (x) { return x; });
+  var out = [];
+  for (var i = 0; i < brut.length; i++) {
+    if (out.length && soude(brut, i)) out[out.length - 1] += ' ' + brut[i];
+    else out.push(brut[i]);
+  }
+  return out;
+}
+
+function finOutil(ligne) {
+  var x = ligne.split(' ');
+  if (x.length > 1 && UNITES.has(x[x.length - 1]) && CHIFFRE_FINAL.test(nu(x[x.length - 2]))) return false;
+  return MOTS_OUTILS.has(enMinuscule(x[x.length - 1]));
+}
+
+// Ce que pèse la règle des groupes : la plus longue ligne à deux lignes ; dès trois,
+// la plus longue plus l'écart à la plus courte, 2 max - min.
+function ecart(c, n) {
+  return n < 3 ? c.largeur : 2 * c.largeur - Math.min.apply(null, c.largeurs);
+}
+
+// Positions de coupe à l'intérieur d'un groupe fermé de GROUPES (equilibrage.dans_groupes).
+function dansGroupes(mm) {
+  var groupes = [], out = new Set();
+  GROUPES.forEach(function (paire) {
+    var o = [...paire][0], f = [...paire][1], ouvertes = [];
+    mm.forEach(function (x, k) {
+      for (var ch of x) {
+        if (ch === o) ouvertes.push(k);
+        else if (ch === f && ouvertes.length) groupes.push([ouvertes.pop(), k]);
+      }
+    });
+  });
+  groupes.forEach(function (g) { for (var k = g[0] + 1; k <= g[1]; k++) out.add(k); });
+  return out;
+}
+
+// Les mots coupés après chaque trait d'union entre deux lettres (equilibrage.morceaux) :
+// {pieces, colles}, colles[k] vrai quand le morceau k suit le k-1 sans espace. Une lettre :
+// la classe \p{L}, celle de str.isalpha.
+var LETTRE = /^\p{L}$/u;
+// Lettres d'affilée juste avant (sens -1) ou juste après (sens 1) c[k] (equilibrage._lettres).
+function lettres(c, k, sens) {
+  var n = 0;
+  for (var i = k + sens; i >= 0 && i < c.length && LETTRE.test(c[i]); i += sens) n++;
+  return n;
+}
+// Indices (en points de code) des traits d'union après lesquels le mot c (tableau de points
+// de code) peut se couper : TRAIT_AVANT lettres avant, TRAIT_APRES après (plancher).
+function traits(c) {
+  var out = [];
+  for (var k = 1; k < c.length - 1; k++) {
+    if (c[k] === '-' && lettres(c, k, -1) >= TRAIT_AVANT && lettres(c, k, 1) >= TRAIT_APRES) out.push(k);
+  }
+  return out;
+}
+function morceauxMots(mm) {
+  var pieces = [], colles = [];
+  mm.forEach(function (x) {
+    var c = [...x], a = 0;
+    traits(c).forEach(function (k) {
+      pieces.push(c.slice(a, k + 1).join('')); colles.push(a > 0); a = k + 1;
+    });
+    pieces.push(c.slice(a).join('')); colles.push(a > 0);
+  });
+  return {pieces: pieces, colles: colles};
+}
+
+// Largeur de la ligne faite des morceaux i..j-1, mesurée une fois. mesure(texte, i, j).
+// Caractères qu'une ligne montre : tous sauf l'espace et les insécables (visibles d'equilibrage.py).
+function visibles(x) {
+  return [...x].filter(function (ch) { return ch !== ' ' && INSECABLES.indexOf(ch) < 0; }).length;
+}
+function Table(mm, mesure, lim, colles) {
+  this.mots = mm; this.mesure = mesure; this.lim = lim; this.interdits = new Set(); this._w = new Map();
+  this.colles = colles;
+  this.cv = [0];   // cv[k] : caractères visibles des morceaux 0..k-1
+  for (var k = 0; k < mm.length; k++) this.cv.push(this.cv[k] + visibles(mm[k]));
+}
+Table.prototype.texte = function (i, j) {
+  var s = '';
+  for (var k = i; k < j; k++) s += (k === i || this.colles[k] ? '' : ' ') + this.mots[k];
+  return s;
+};
+Table.prototype.w = function (i, j) {
+  var k = i * 100003 + j;
+  if (!this._w.has(k)) this._w.set(k, +this.mesure(this.texte(i, j), i, j));
+  return this._w.get(k);
+};
+Table.prototype.tient = function (i, j) {
+  if (this.interdits.has(j) && j < this.mots.length) return false;
+  // jamais de ligne de COURTE caractères visibles ou moins dans un texte coupé (2026-12-01)
+  if ((i > 0 || j < this.mots.length) && this.cv[j] - this.cv[i] <= COURTE) return false;
+  return this.lim == null || this.w(i, j) <= this.lim + EPS;
+};
+Table.prototype.coupe = function (b) {
+  var lignes = [], larg = [];
+  for (var x = 0; x < b.length - 1; x++) { lignes.push(this.texte(b[x], b[x + 1])); larg.push(this.w(b[x], b[x + 1])); }
+  return {lignes: lignes, largeurs: larg, largeur: Math.max.apply(null, larg), bornes: b.slice()};
+};
+
+// Comparaison de clés (tableaux de booléens et de nombres), dans l'ordre.
+function avant(a, b) {
+  for (var x = 0; x < a.length; x++) { var p = +a[x], q = +b[x]; if (p !== q) return p < q; }
+  return false;
+}
+
+function deuxLignes(t, m, bande) {
+  var cand = [];
+  for (var k = 1; k < m; k++) {
+    if (t.tient(0, k) && t.tient(k, m)) cand.push([k, t.w(0, k), t.w(k, m)]);
+  }
+  if (!cand.length) return null;
+  var wOpt = Math.min.apply(null, cand.map(function (c) { return Math.max(c[1], c[2]); }));
+  var kk;
+  if (bande != null) {
+    var dans = cand.filter(function (c) { return Math.max(c[1], c[2]) <= wOpt * bande + EPS; });
+    var cle = function (c) { return [finOutil(t.mots[c[0] - 1]), !(c[1] >= c[2] - EPS), Math.max(c[1], c[2]), c[0]]; };
+    var best = dans[0];
+    dans.forEach(function (c) { if (avant(cle(c), cle(best))) best = c; });
+    return t.coupe([0, best[0], m]);
+  }
+  var opt = cand.filter(function (c) { return Math.max(c[1], c[2]) <= wOpt + EPS; });
+  var mOpt = Math.max.apply(null, opt.map(function (c) { return Math.min(c[1], c[2]); }));
+  kk = Math.min.apply(null, opt.filter(function (c) { return Math.min(c[1], c[2]) >= mOpt - EPS; })
+                                .map(function (c) { return c[0]; }));
+  return t.coupe([0, kk, m]);
+}
+
+function nLignes(t, m, n) {
+  var inf = Infinity, r, i, j, v, best;
+  var A = [], B = [], S = [];
+  for (r = 0; r <= n; r++) { A.push(new Array(m + 1).fill(inf)); B.push(new Array(m + 1).fill(-inf)); S.push(new Array(m + 1).fill(false)); }
+  A[0][0] = 0;
+  for (r = 1; r <= n; r++) for (j = r; j <= m - (n - r); j++) {
+    best = inf;
+    for (i = r - 1; i < j; i++) if (A[r - 1][i] < inf && t.tient(i, j)) { v = Math.max(A[r - 1][i], t.w(i, j)); if (v < best) best = v; }
+    A[r][j] = best;
+  }
+  var wOpt = A[n][m];
+  if (wOpt === inf) return null;
+  var bonne = function (i, j) { return t.tient(i, j) && t.w(i, j) <= wOpt + EPS; };
+  B[0][0] = inf;
+  for (r = 1; r <= n; r++) for (j = r; j <= m - (n - r); j++) {
+    best = -inf;
+    for (i = r - 1; i < j; i++) if (B[r - 1][i] > -inf && bonne(i, j)) { v = Math.min(B[r - 1][i], t.w(i, j)); if (v > best) best = v; }
+    B[r][j] = best;
+  }
+  var mOpt = B[n][m];
+  var dansBande = function (i, j) { return bonne(i, j) && t.w(i, j) >= mOpt - EPS; };
+  S[0][m] = true;
+  for (r = 1; r <= n; r++) for (i = m - 1; i >= 0; i--) {
+    for (j = i + 1; j <= m; j++) if (S[r - 1][j] && dansBande(i, j)) { S[r][i] = true; break; }
+  }
+  // Parmi les coupes de la bande : le plus petit écart quadratique à la moyenne des lignes,
+  // puis la coupe la plus tard (equilibrage._n_lignes, étape 4 : pour chaque fin de préfixe
+  // et chaque total des largeurs, le meilleur préfixe).
+  var mieux = function (q1, b1, q2, b2) {
+    if (q1 < q2 - EPS || q1 > q2 + EPS) return q1 < q2;
+    for (var x = 0; x < b1.length; x++) if (b1[x] !== b2[x]) return b1[x] > b2[x];
+    return false;
+  };
+  var P = [];
+  for (r = 0; r <= n; r++) { P.push([]); for (j = 0; j <= m; j++) P[r].push(new Map()); }
+  P[0][0].set('0', [0, 0, [0]]);
+  for (r = 1; r <= n; r++) for (j = r; j <= m; j++) {
+    if (!S[n - r][j]) continue;
+    for (i = r - 1; i < j; i++) {
+      if (!P[r - 1][i].size || !dansBande(i, j)) continue;
+      var w = t.w(i, j);
+      P[r - 1][i].forEach(function (e) {
+        var s = e[0] + w, k = (Math.round(s * 1e6) / 1e6).toString(), q = e[1] + w * w, b = e[2].concat([j]);
+        var old = P[r][j].get(k);
+        if (!old || mieux(q, b, old[1], old[2])) P[r][j].set(k, [s, q, b]);
+      });
+    }
+  }
+  var fin = null, cf = null;
+  P[n][m].forEach(function (e) {
+    var c = Math.round((e[1] - e[0] * e[0] / n) * 1e6) / 1e6;
+    if (fin === null || c < cf || (c === cf && mieux(0, e[2], 0, fin[2]))) { fin = e; cf = c; }
+  });
+  return t.coupe(fin[2]);
+}
+
+// Les mots (de mots()) sur n lignes par la règle ; null si aucune coupe ne tient. Un mot
+// composé se coupe après son trait d'union sous la règle des groupes (2026-11-08) : mesure
+// reçoit les indices des morceaux (morceauxMots), bornes en rend les coupes.
+// opts : largeurMax, bande (défaut BANDE ; null : optimum simple), parenthese (défaut
+// PARENTHESE ; null : sans la règle des parenthèses, mots composés coupés librement).
+function coupeEquilibree(mm, n, mesure, opts) {
+  opts = opts || {};
+  var bande = opts.bande === undefined ? BANDE : opts.bande;
+  var parenthese = opts.parenthese === undefined ? PARENTHESE : opts.parenthese;
+  var pc = morceauxMots(mm);
+  var m = pc.pieces.length;
+  if (n < 1 || m < n) return null;
+  var t = new Table(pc.pieces, mesure, opts.largeurMax == null ? null : opts.largeurMax, pc.colles);
+  var resoudre = function (b) {
+    if (n === 1) return t.tient(0, m) ? t.coupe([0, m]) : null;
+    if (n === 2) return deuxLignes(t, m, b);
+    return nLignes(t, m, n);
+  };
+  var c = resoudre(bande);
+  var groupes = (parenthese != null && n >= 2) ? dansGroupes(t.mots) : new Set();
+  if (parenthese != null && n >= 2) pc.colles.forEach(function (c, k) { if (c) groupes.add(k); });
+  if (c !== null && groupes.size) {
+    var libre = ecart(resoudre(null), n);
+    t.interdits = groupes;
+    var entiere = resoudre(null);
+    if (entiere !== null && ecart(entiere, n) < libre * parenthese - EPS) c = resoudre(bande);
+    t.interdits = new Set();
+  }
+  return c;
+}
+
+/* ---- Recherche exacte des largeurs des colonnes (cœur : appelée par la page, et par Node dans
+   _preuves/largeurs_parite_html_2026-12-01.py, contre repartir de largeurs.py) ----
+   Une cellule y est un objet {lignes(w), seuils(bas, haut)} ; mini et haut : plancher et largeur sur
+   une ligne de chaque colonne. */
+var P_LARGEUR = 0.10;          // poids de la largeur dans F, pages HTML (verdict du 2026-12-01)
+var NOEUDS_MAX = 3e6;
+function hauteurTableau(rangees, w) {
+  var h = 0;
+  rangees.forEach(function (r) { var m = 0; r.forEach(function (c, j) { m = Math.max(m, c.lignes(w[j])); }); h += m; });
+  return h;
+}
+function critereF(h, larg, D) { return h + larg / (P_LARGEUR * D); }
+// Profondeur d'abord sur les seuils de chaque colonne, élagage par une borne inférieure de F ;
+// borne : la largeur ne dépasse pas D (sinon, défilement : F seul décide).
+function rechercheLargeurs(rangees, mini, haut, D, borne) {
+  var n = mini.length;
+  var cand = mini.map(function (m, j) {
+    var s = new Set([m]);
+    rangees.forEach(function (r) { r[j].seuils(m, haut[j]).forEach(function (x) { s.add(x); }); });
+    return Array.from(s).sort(function (a, b) { return b - a; });
+  });
+  var ordre = cand.map(function (_c, j) { return j; }).sort(function (a, b) { return cand[b].length - cand[a].length; });
+  var best = null, bw = null, w = new Array(n).fill(null), noeuds = 0;
+  // Hauteur du tableau, la même que hauteurTableau : les lignes de toutes les cellules d'une colonne
+  // à une largeur se lisent une fois, puis se gardent par colonne (le coût par nœud de la recherche
+  // dominait le calcul d'un tableau qui défile, mesure du 2026-12-01).
+  var nr = rangees.length, memo = mini.map(function () { return new Map(); }), vues = new Array(n);
+  function colonne(j, x) {
+    var a = memo[j].get(x);
+    if (a === undefined) {
+      a = new Array(nr);
+      for (var r = 0; r < nr; r++) a[r] = rangees[r][j].lignes(x);
+      memo[j].set(x, a);
+    }
+    return a;
+  }
+  function hauteur(ws) {
+    var j, r, h = 0;
+    for (j = 0; j < n; j++) vues[j] = colonne(j, ws[j]);
+    for (r = 0; r < nr; r++) {
+      var m = 0;
+      for (j = 0; j < n; j++) if (vues[j][r] > m) m = vues[j][r];
+      h += m;
+    }
+    return h;
+  }
+  var opt = new Array(n);
+  function somme() { var s = 0; for (var j = 0; j < n; j++) s += w[j] === null ? mini[j] : w[j]; return s; }
+  function minorant() {
+    var fixe = 0, lib = 0, j;
+    for (j = 0; j < n; j++) { if (w[j] === null) lib += mini[j]; else fixe += w[j]; }
+    var marge = D - fixe - lib;
+    for (j = 0; j < n; j++) opt[j] = w[j] !== null ? w[j] : borne ? Math.min(haut[j], mini[j] + marge) : haut[j];
+    return critereF(hauteur(opt), fixe + lib, D);
+  }
+  function dfs(k) {
+    if (++noeuds > NOEUDS_MAX) throw new Error('recherche trop longue');
+    if (borne && somme() > D + EPS) return;
+    if (k === n) {
+      var c = critereF(hauteur(w), somme(), D);
+      if (best === null || c < best - 1e-9) { best = c; bw = w.slice(); }
+      return;
+    }
+    if (best !== null && !(minorant() < best - 1e-9)) return;
+    var j = ordre[k];
+    for (var x of cand[j]) { w[j] = x; dfs(k + 1); }
+    w[j] = null;
+  }
+  dfs(0);
+  return {w: bw, F: best, noeuds: noeuds};
+}
+var coeur = {mots: mots, coupeEquilibree: coupeEquilibree, finOutil: finOutil,
+             morceauxMots: morceauxMots, rechercheLargeurs: rechercheLargeurs,
+             hauteurTableau: hauteurTableau, critereF: critereF};
+if (typeof module !== 'undefined' && module.exports) { module.exports = coeur; return; }
+
+/* ---- Pose dans la page ---- */
+
+var CIBLES = '.wrap h1, .wrap h2, .wrap h3, .wrap th';
+var ESPACE = /[ \n\t\v]+/g;   // les blancs où le navigateur peut couper (jamais l'insécable)
+
+// Mots bruts de l'élément : suites sans blanc, à travers les nœuds de texte (un numéro en
+// <span> collé au mot suivant n'a aucun point de coupe : un seul mot), scindés après chaque
+// trait d'union entre deux lettres (morceauxMots, 2026-11-08 : un fragment « colle » au
+// précédent, sans blanc). Chaque fragment garde le blanc qui le précède (nœud, début, fin),
+// pour y poser un <br>. Les traits d'union retenus sont ceux du cœur (traits), plancher compris.
+function motsBruts(el) {
+  var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, colle = false;
+  while ((nd = w.nextNode())) {
+    var d = nd.data, k = 0, m;
+    ESPACE.lastIndex = 0;
+    while (k < d.length) {
+      ESPACE.lastIndex = k; m = ESPACE.exec(d);
+      var fin = m ? m.index : d.length;
+      if (fin > k) {
+        if (colle && out.length) {
+          var p = out[out.length - 1]; p.t += d.slice(k, fin); p.fn = nd; p.fb = fin; p.segs.push([nd, k, fin]);
+        } else out.push({t: d.slice(k, fin), dn: nd, da: k, fn: nd, fb: fin, blanc: null, segs: [[nd, k, fin]]});
+        colle = true;
+      }
+      if (!m) break;
+      colle = false;
+      if (out.length) out[out.length - 1].suivant = [nd, m.index, m.index + m[0].length];
+      k = m.index + m[0].length;
+    }
+  }
+  for (var i = 1; i < out.length; i++) out[i].blanc = out[i - 1].suivant || null;
+  var res = [];
+  out.forEach(function (x) {
+    // (nœud, décalage) du caractère o du mot ; fin : borne de fin d'un fragment
+    var pos = function (o, fin) {
+      for (var s of x.segs) { var L = s[2] - s[1]; if (o < L || (fin && o === L)) return [s[0], s[1] + o]; o -= L; }
+      return [x.fn, x.fb];
+    };
+    var a = 0, c = [...x.t];
+    traits(c).forEach(function (k) {
+      var e = c.slice(0, k + 1).join('').length, p0 = pos(a, false), p1 = pos(e, true);
+      res.push({t: x.t.slice(a, e), dn: p0[0], da: p0[1], fn: p1[0], fb: p1[1], blanc: a ? null : x.blanc, colle: a > 0});
+      a = e;
+    });
+    if (!a) { x.colle = false; res.push(x); return; }
+    var q = pos(a, false);
+    res.push({t: x.t.slice(a), dn: q[0], da: q[1], fn: x.fn, fb: x.fb, blanc: null, colle: true});
+  });
+  return res;
+}
+
+var RG = null;   // une seule Range : chaque Range vivante alourdit toute mutation du DOM
+function morceaux(x) {
+  if (!RG) RG = document.createRange();
+  RG.setStart(x.dn, x.da); RG.setEnd(x.fn, x.fb);
+  return [].filter.call(RG.getClientRects(), function (q) { return q.width >= 0.01; });
+}
+
+// Lecture en place, dans la mise en page que le navigateur fait de toute façon (aucun clone,
+// aucune mise en page forcée de plus) : les lignes rendues (morceaux de texte groupés par
+// leur centre vertical), la largeur de chaque mot (somme de ses morceaux : un mot coupé au
+// trait d'union en a deux) et le blanc entre deux mots voisins sur une même ligne ; un blanc
+// en fin de ligne prend la médiane des autres.
+function lire(el, bruts) {
+  var n = 0, bas = null, larg = [], l0 = [], l1 = [], g = [], d = [];
+  for (var x of bruts) {
+    var qs = morceaux(x), s = 0;
+    if (!qs.length) return null;
+    qs.forEach(function (q, k) {
+      if (bas === null || (q.top + q.bottom) / 2 > bas) { n++; bas = q.bottom; } else bas = Math.max(bas, q.bottom);
+      if (!k) l0.push(n);
+      s += q.width;
+    });
+    l1.push(n); larg.push(s); g.push(qs[0].left); d.push(qs[qs.length - 1].right);
+  }
+  var blancs = [], connus = [];
+  for (var k = 1; k < bruts.length; k++) {
+    var b = bruts[k].colle ? 0 : l1[k - 1] === l0[k] ? g[k] - d[k - 1] : null;
+    blancs.push(b); if (b !== null) connus.push(b);
+  }
+  connus.sort(function (a, b) { return a - b; });
+  var med = connus.length ? connus[connus.length >> 1] : null;
+  if (med === null) {
+    var cv = (lire.cv = lire.cv || document.createElement('canvas').getContext('2d'));
+    cv.font = policeCanvas(getComputedStyle(el)); med = cv.measureText(' ').width;
+  }
+  // P : sommes des mots ; B : sommes des blancs (B[k] : blancs avant les mots 1..k)
+  var P = [0], B = [0];
+  larg.forEach(function (w) { P.push(P[P.length - 1] + w); });
+  blancs.forEach(function (b) { B.push(B[B.length - 1] + (b === null ? med : b)); });
+  // plus long mot brut que le navigateur garde sur une ligne (un mot coupé au trait d'union
+  // n'en est pas : la boîte n'a pas à le contenir entier)
+  var entier = 0;
+  larg.forEach(function (w, k) { if (l0[k] === l1[k] && w > entier) entier = w; });
+  return {n: n, entier: entier, w: function (a, b) { return P[b] - P[a] + B[b - 1] - B[a]; }};
+}
+
+// Largeur exacte (getBoundingClientRect : clientWidth est arrondi au pixel). Une cellule
+// d'un tableau à bordures fusionnées ne porte que la moitié de ses bordures.
+function largeurContenu(el) {
+  var cs = getComputedStyle(el), t = el.closest('table');
+  var bord = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  if (/^T[HD]$/.test(el.tagName) && t && getComputedStyle(t).borderCollapse === 'collapse') bord /= 2;
+  return el.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - bord;
+}
+
+var etats = [];   // {el, html, ws, pose}
+
+/* Chaînes d'étapes (L.chaine : pastilles .etape reliées par des flèches .fleche, en flex qui
+   passe à la ligne). Verdict du 2026-11-07 (revue chaine-etapes-2026-11-07, JOURNAL.md) :
+   une chaîne qui passe à la ligne garde le nombre de lignes du navigateur, ses étapes
+   réparties par la règle (un jeton par étape ; une étape n'est jamais coupée, la flèche reste
+   en fin de ligne) ; les chaînes empilées (éléments .chaine voisins) passent ensuite par le
+   second temps du mécanisme des listes de linkpact-powerpoint/scripts/titres.py ; une
+   chaîne dont une étape ne tient pas sur une ligne avec sa flèche reste au navigateur
+   (« ne pas y toucher »). Chaque ligne est posée en rangée flex-basis:100% (un <br> ne fait
+   rien dans un flex) : la coupe du navigateur reposée garde la hauteur au pixel. */
+var CHAINES = '.wrap .chaine';
+var TOLERANCE_ENTREE = 1.05, REDUCTION_ENTREE = 0.25;   // titres.py, tenus égaux par test_coupure.py
+var chaines = [];   // {el, html, pose}
+
+// Jetons des étapes : des lettres, ni mot-outil ni unité (jamais des chiffres : la règle
+// soude un numéro), le même découpage que mots() ; test_coupure.py en rejoue la coupe. Trois
+// lettres au moins : une étape n'est jamais une ligne courte (COURTE, 2026-12-01).
+var LETTRES = 'bcdefijklnopqruvwxyz';
+function jetons(m) {
+  var out = [];
+  for (var i = 0; i < m; i++) out.push(LETTRES[i % LETTRES.length].repeat(3 + Math.floor(i / LETTRES.length)));
+  return out;
+}
+
+// Lecture d'une chaîne : largeur des pastilles et des flèches, écart, place, nombre de
+// lignes du navigateur.
+function lireChaine(c) {
+  var cs = getComputedStyle(c), r = c.getBoundingClientRect();
+  if (r.width < 1) return null;
+  var et = [], fl = [], bas = null, n = 0;
+  [].forEach.call(c.children, function (x) {
+    var q = x.getBoundingClientRect();
+    if ((q.top + q.bottom) / 2 > bas || bas === null) { n++; bas = q.bottom; } else bas = Math.max(bas, q.bottom);
+    if (x.classList.contains('etape')) et.push(q.width);
+    else if (x.classList.contains('fleche')) fl.push(q.width);
+  });
+  if (et.length < 2 || fl.length !== et.length - 1) return null;
+  var bord = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  return {et: et, fl: fl, n: n, gap: parseFloat(cs.columnGap) || 0,
+          larg: r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - bord};
+}
+
+// Largeur des étapes i..j-1 sur une ligne : pastilles, flèches entre elles et celle qui suit
+// la dernière quand une étape vient après, un écart entre deux éléments.
+function largeurLigne(m, i, j) {
+  var nfl = j - i - 1 + (j < m.et.length ? 1 : 0), s = 0;
+  for (var k = i; k < j; k++) s += m.et[k];
+  for (k = i; k < i + nfl; k++) s += m.fl[k];
+  return s + m.gap * (j - i + nfl - 1);
+}
+
+// La règle à n lignes : bornes [0, …, m] et largeurs, ou null (une ligne ne tient pas).
+function coupeChaine(m, n) {
+  var jj = jetons(m.et.length);
+  if (mots(jj.join(' ')).length !== jj.length) return null;
+  var c = coupeEquilibree(jj, n, function (_t, i, j) { return largeurLigne(m, i, j); },
+                          {largeurMax: m.larg + 0.5});
+  if (!c) return null;
+  var b = [0];
+  c.lignes.forEach(function (l) { b.push(b[b.length - 1] + l.split(' ').length); });
+  return {bornes: b, largeurs: c.largeurs};
+}
+
+function poserChaine(c, bornes) {
+  var items = [].slice.call(c.children), gap = getComputedStyle(c).columnGap, e = 0, b = 1, ligne = null;
+  c.textContent = '';
+  items.forEach(function (it) {
+    if (it.classList.contains('etape')) {
+      if (ligne === null || e === bornes[b]) {
+        if (ligne !== null) b++;
+        ligne = document.createElement('div');
+        ligne.className = 'chaine-ligne';
+        ligne.style.cssText = 'display:flex;flex-basis:100%;justify-content:center;align-items:center;gap:' + gap;
+        c.appendChild(ligne);
+      }
+      e++;
+    }
+    ligne.appendChild(it);
+  });
+}
+
+// Chaînes voisines (l'une sous l'autre) : un groupe pour le second temps des listes.
+function groupesChaines(lus) {
+  var gs = [];
+  lus.forEach(function (x) {
+    var g = gs[gs.length - 1];
+    if (g && g[g.length - 1].e.el.nextElementSibling === x.e.el) g.push(x); else gs.push([x]);
+  });
+  return gs;
+}
+
+function traiterChaines() {
+  // lire tout, puis poser : aucune mise en page forcée entre deux lectures
+  var lus = [], detail = [];
+  chaines.forEach(function (e) { var m = lireChaine(e.el); if (m) lus.push({e: e, m: m}); });
+  lus.forEach(function (x) {
+    var d = {etapes: x.m.et.length, n: x.m.n, issue: ''};
+    detail.push(d); x.d = d;
+    if (x.m.n < 2) {
+      x.coupe = {bornes: [0, x.m.et.length], largeurs: [largeurLigne(x.m, 0, x.m.et.length)]};
+      d.issue = 'une ligne'; return;
+    }
+    x.coupe = coupeChaine(x.m, x.m.n);
+    d.issue = x.coupe ? 'regle' : 'navigateur';   // une étape trop longue : rien ne tient
+  });
+  groupesChaines(lus).forEach(function (g) {
+    if (g.length < 2 || g.some(function (x) { return !x.coupe; })) return;
+    var ref = [];
+    g.forEach(function (x) { if (x.coupe.bornes.length > 2) ref = ref.concat(x.coupe.largeurs); });
+    if (!ref.length) return;
+    var maxRef = Math.max.apply(null, ref), cands = new Map();
+    g.forEach(function (x) {
+      if (x.coupe.bornes.length === 2 && x.coupe.largeurs[0] > TOLERANCE_ENTREE * maxRef) {
+        var c = coupeChaine(x.m, 2);
+        if (c) cands.set(x, c);
+      }
+    });
+    if (!cands.size) return;
+    var avant = Math.max.apply(null, [].concat.apply([], g.map(function (x) { return x.coupe.largeurs; })));
+    var apres = Math.max.apply(null, [].concat.apply([], g.map(function (x) {
+      return (cands.get(x) || x.coupe).largeurs; })));
+    if (apres <= (1 - REDUCTION_ENTREE) * avant) cands.forEach(function (c, x) { x.coupe = c; x.d.issue = 'liste'; });
+  });
+  var poses = 0;
+  lus.forEach(function (x) {
+    if (!x.coupe || x.coupe.bornes.length < 3) return;
+    poserChaine(x.e.el, x.coupe.bornes);
+    x.e.pose = true; poses++;
+    x.d.bornes = x.coupe.bornes;
+  });
+  return {traitees: lus.length, poses: poses, detail: detail};
+}
+
+/* ---- Largeurs des colonnes des tableaux ----
+   Verdicts de l'utilisateur (equilibrer-texte-court/JOURNAL.md) : cadrage du 2026-11-29 (critère
+   F = H + L / (p D) : H lignes du tableau, L sa largeur, D la place ; largeur strictement bornée par
+   la place en HTML) ; réglages du 2026-12-01 (p = 10 %) ; téléphone, revue du 2026-12-01
+   (plancher-telephone) : aucune réduction de police, un tableau qui ne tient pas défile, et la
+   pénalité de largeur garde son niveau habituel au-delà d'un écran (F sans la borne L <= D) ;
+   jamais de mot coupé.
+   Piste retenue le 2026-12-01 (revue académique, étape 3b) : en-têtes (th) à la coupe équilibrée
+   que la pose des titres ci-dessous y mettra, corps (td) au retour glouton du navigateur, chaque
+   morceau mesuré en place, dans son rendu réel : un élément insécable (code, th.n en nowrap) est un
+   seul bloc, marges intérieures comprises. Recherche exacte des largeurs sur les seuils où une
+   cellule gagne une ligne, largeurs posées arrondies vers le haut. Un tableau à cellules fusionnées
+   est laissé au navigateur. Preuve : _preuves/largeurs_html_page_2026-12-01.py ; gate :
+   scripts/test_coupure.py (invariant 6). */
+var TABLES = '.wrap table', DEBORDE = 99, ENORME = 1e9;
+var tableaux = [];             // {el, pose, ...état d'origine}
+
+var MEMO_CV = new Map(), CV = null;
+function canvasLargeur(font, t, ls) {
+  var k = font + '\u0000' + ls + '\u0000' + t, v = MEMO_CV.get(k);
+  if (v === undefined) {
+    if (!CV) CV = document.createElement('canvas').getContext('2d');
+    if (CV.font !== font) CV.font = font;
+    if (CV.letterSpacing !== ls) CV.letterSpacing = ls;
+    v = CV.measureText(t).width; MEMO_CV.set(k, v);
+  }
+  return v;
+}
+function espacement(cs) { return cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing; }
+// Police d'un élément pour le canvas. Le raccourci calculé `font` est vide dès qu'une propriété
+// qu'il ne sait pas écrire est posée (font-variant-numeric: tabular-nums des colonnes de chiffres,
+// mesuré le 2026-12-01) : le canvas gardait alors sa police par défaut.
+function policeCanvas(cs) {
+  // (sans font-stretch : calculé en « 100% », valeur que le raccourci du canvas refuse en entier)
+  return cs.font || [cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily].join(' ');
+}
+function largeurBlanc(el) { var cs = getComputedStyle(el); return canvasLargeur(policeCanvas(cs), ' ', espacement(cs)); }
+function insecableWs(cs) { return /nowrap|pre$/.test(cs.whiteSpace); }
+// marges intérieures et bordures horizontales d'une cellule (sa boîte autour du contenu) ; une
+// cellule d'un tableau à bordures fusionnées ne porte que la moitié de ses bordures (mesuré le
+// 2026-12-01 : compter les bordures entières prédisait une ligne de trop au seuil)
+function boiteCellule(el) {
+  var cs = getComputedStyle(el), t = el.closest('table');
+  var k = t && getComputedStyle(t).borderCollapse === 'collapse' ? 2 : 1;
+  return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+    (parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)) / k;
+}
+// Ce que le tableau ajoute à la somme de ses colonnes : la moitié extérieure des bordures de la
+// première et de la dernière cellule sous bordures fusionnées (1 px dans le socle), ses propres
+// bordures sinon.
+function surplusTableau(tb) {
+  var cs = getComputedStyle(tb);
+  if (cs.borderCollapse !== 'collapse') return parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+  var r = tb.rows[0].cells, g = getComputedStyle(r[0]), d = getComputedStyle(r[r.length - 1]);
+  return (parseFloat(g.borderLeftWidth) + parseFloat(d.borderRightWidth)) / 2;
+}
+function atomique(c, cs) { return cs.display !== 'inline' || c.namespaceURI !== 'http://www.w3.org/1999/xhtml'; }
+function bordGauche(cs) { return parseFloat(cs.marginLeft) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft); }
+function bordDroit(cs) { return parseFloat(cs.marginRight) + parseFloat(cs.borderRightWidth) + parseFloat(cs.paddingRight); }
+
+/* Correspondance entre les morceaux de la règle et les fragments bruts de l'élément (motsBruts) :
+   {mm, debut, m}, debut[i] : premier fragment du morceau i ; null si les deux découpages
+   diffèrent (rien n'est alors coupé par la règle). */
+function regleEnFragments(bruts) {
+  var texte = bruts.map(function (x, i) { return (i && !x.colle ? ' ' : '') + x.t; }).join('');
+  var mm = mots(texte), pc = morceauxMots(mm), debut = [], k = 0, ok = true;
+  pc.pieces.forEach(function (x, i) {
+    if (k >= bruts.length || !bruts[k].colle !== !pc.colles[i]) ok = false;
+    debut.push(k); k += x.split(' ').length;
+  });
+  if (!ok || k !== bruts.length) return null;
+  debut.push(k);
+  return {mm: mm, debut: debut, m: pc.pieces.length, texte: texte};
+}
+
+/* Mesure en place des fragments d'un en-tête, dans son rendu réel : boîtes de texte (police et
+   espacement des lettres de chaque élément), plus les marges, bordures et marges intérieures des
+   boîtes en ligne que le fragment ouvre ou ferme (code, badge) ; blanc à la police de son nœud.
+   interdit[k] : aucune coupe avant le fragment k (il est dans un élément insécable). null si
+   l'en-tête porte un bloc atomique (formule, image) que motsBruts ne voit pas. */
+function mesureEntete(el, bruts) {
+  if (!RG) RG = document.createRange();
+  if ([].some.call(el.querySelectorAll('*'), function (c) {
+    var cs = getComputedStyle(c);
+    return c.tagName !== 'BR' && cs.display !== 'none' && atomique(c, cs);
+  })) return null;
+  function seul(a, b) { RG.setStart(a[0], a[1]); RG.setEnd(b[0], b[1]); return !RG.toString().trim(); }
+  function bords(x) {
+    var s = 0, e;
+    for (e = x.dn.parentElement; e && e !== el; e = e.parentElement) {
+      if (!seul([e, 0], [x.dn, x.da])) break;
+      s += bordGauche(getComputedStyle(e));
+    }
+    for (e = x.fn.parentElement; e && e !== el; e = e.parentElement) {
+      if (!seul([x.fn, x.fb], [e, e.childNodes.length])) break;
+      s += bordDroit(getComputedStyle(e));
+    }
+    return s;
+  }
+  function sousInsecable(nd) {
+    for (var e = nd.parentElement; e && e !== el; e = e.parentElement) if (insecableWs(getComputedStyle(e))) return true;
+    return false;
+  }
+  var larg = bruts.map(function (x) {
+    var s = 0; morceaux(x).forEach(function (q) { s += q.width; });
+    return s + bords(x);
+  });
+  var PL = [0], PB = [0], interdit = [];
+  larg.forEach(function (w) { PL.push(PL[PL.length - 1] + w); });
+  bruts.forEach(function (x, k) {
+    var b = !k || x.colle || !x.blanc ? 0 : largeurBlanc(x.blanc[0].parentElement);
+    PB.push(PB[PB.length - 1] + b);
+    interdit.push(k > 0 && sousInsecable(x.colle || !x.blanc ? x.dn : x.blanc[0]));
+  });
+  return {interdit: interdit, w: function (a, b) { return PL[b] - PL[a] + PB[b] - PB[a + 1]; }};
+}
+// Mesure d'une ligne de morceaux i..j-1 de la règle, au plus large si une coupe tombe dans un
+// élément insécable.
+function mesureRegle(r, me) {
+  return function (_t, i, j) {
+    if ((i > 0 && me.interdit[r.debut[i]]) || (j < r.m && me.interdit[r.debut[j]])) return ENORME;
+    return me.w(r.debut[i], r.debut[j]);
+  };
+}
+
+/* ---- Cellule à la coupe équilibrée (en-tête que la pose des titres coupera) ---- */
+function CelluleEntete(el, r, me) {
+  this.el = el; this.pad = boiteCellule(el); this.r = r; this.npieces = r.m;
+  this.mesure = mesureRegle(r, me); this.larg = {}; this.lig = new Map();
+}
+CelluleEntete.prototype.largeur = function (n) {
+  if (!(n in this.larg)) {
+    var c = coupeEquilibree(this.r.mm, n, this.mesure);
+    this.larg[n] = c === null || c.largeur >= ENORME / 2 ? null : c.largeur + this.pad;
+  }
+  return this.larg[n];
+};
+CelluleEntete.prototype.lignes = function (w) {
+  if (this.lig.has(w)) return this.lig.get(w);
+  var r = DEBORDE;
+  for (var n = 1; n <= this.npieces; n++) { var x = this.largeur(n); if (x !== null && x <= w + EPS) { r = n; break; } }
+  this.lig.set(w, r); return r;
+};
+CelluleEntete.prototype.morceau = function () {   // plus petite largeur où l'en-tête tient
+  var mn = null;
+  for (var n = 1; n <= this.npieces; n++) { var x = this.largeur(n); if (x !== null && (mn === null || x < mn)) mn = x; }
+  return mn;
+};
+CelluleEntete.prototype.uneLigne = function () { return this.largeur(1); };
+CelluleEntete.prototype.seuils = function (bas, haut) {
+  var out = [];
+  for (var n = 1; n <= this.npieces; n++) {
+    var x = this.largeur(n);
+    if (x === null) continue;
+    if (x <= bas + EPS) break;
+    if (x <= haut + EPS) out.push(x);
+  }
+  return out;
+};
+
+/* ---- Cellule au retour glouton du navigateur (corps ; en-tête que la règle ne coupe pas) ----
+   Morceaux insécables, dans l'ordre : {w, blanc, force} ; blanc = largeur du blanc qui le précède
+   (0 : collé au précédent) ; force : saut de ligne <br> avant lui. Points de coupe : ceux du
+   navigateur, les blancs (jamais l'insécable) et après un trait d'union (coupeApresTrait). */
+function piecesGlouton(el) {
+  if (!RG) RG = document.createRange();
+  var out = [], courant = null, blancAvant = 0, force = false, avance = 0, colle = false;
+  if (insecableWs(getComputedStyle(el))) {          // cellule entière insécable (td.n, th.n)
+    RG.selectNodeContents(el);
+    var rs = [].filter.call(RG.getClientRects(), function (q) { return q.width > 0.01; });
+    if (!rs.length) return out;
+    return [{w: Math.max.apply(null, rs.map(function (q) { return q.right; })) -
+                Math.min.apply(null, rs.map(function (q) { return q.left; })), blanc: 0}];
+  }
+  function ajoute(w, colle) {
+    w += avance; avance = 0;
+    if (courant && colle) { courant.w += w; return; }
+    courant = {w: w, blanc: out.length ? blancAvant : 0, force: force && out.length > 0}; out.push(courant);
+    blancAvant = 0; force = false;
+  }
+  function largeurTexte(nd, a, b) {
+    RG.setStart(nd, a); RG.setEnd(nd, b);
+    var s = 0; [].forEach.call(RG.getClientRects(), function (q) { s += q.width; });
+    return s;
+  }
+  (function marche(n) {
+    [].forEach.call(n.childNodes, function (c) {
+      if (c.nodeType === 1) {
+        if (c.tagName === 'BR') { colle = false; blancAvant = 0; courant = null; force = true; return; }
+        var cs = getComputedStyle(c);
+        if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;
+        if (atomique(c, cs)) {                      // formule, image, bloc en ligne : sa boîte rendue
+          if (c.getClientRects().length === 0) return;
+          ajoute(c.getBoundingClientRect().width + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight), colle);
+          colle = true; return;
+        }
+        if (insecableWs(cs)) {                      // insécable (code) : un bloc, marges comprises
+          ajoute(c.getBoundingClientRect().width + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight), colle);
+          colle = true; return;
+        }
+        avance += bordGauche(cs);
+        marche(c);
+        var d = bordDroit(cs);
+        if (d && courant) courant.w += d;
+        return;
+      }
+      if (c.nodeType !== 3) return;
+      var dt = c.data, re = /[ \n\t\r]+/g, k = 0, m;
+      while (k <= dt.length) {
+        re.lastIndex = k; m = re.exec(dt);
+        var fin = m ? m.index : dt.length;
+        if (fin > k) {
+          var mot = dt.slice(k, fin), a = 0;
+          for (var i = 1; i < mot.length - 1; i++) {
+            if (mot[i] === '-' && coupeApresTrait(mot[i - 1], mot[i + 1])) {
+              ajoute(largeurTexte(c, k + a, k + i + 1), colle);
+              courant = null; a = i + 1; colle = false; blancAvant = 0;
+            }
+          }
+          ajoute(largeurTexte(c, k + a, fin), colle); colle = true;
+        }
+        if (!m) break;
+        colle = false; blancAvant = largeurBlanc(c.parentElement);
+        k = m.index + m[0].length;
+      }
+    });
+  })(el);
+  return out;
+}
+// Coupe du navigateur après un trait d'union, mesurée dans Chrome le 2026-12-01 : devant une
+// lettre, toujours ; devant un chiffre ASCII, si une lettre ou un chiffre ASCII le précède
+// (« 00-02 » se coupe, « é-0 » non). Sans elle, « TH/TF 00-02 » était prédit sur une ligne de trop.
+function coupeApresTrait(a, b) { return LETTRE.test(b) || (/^[0-9]$/.test(b) && /^[A-Za-z0-9]$/.test(a)); }
+function retourGlouton(pc, w) {     // lignes du retour glouton à la largeur de contenu w
+  var n = 1, x = 0;
+  for (var i = 0; i < pc.length; i++) {
+    if (pc[i].force) { n++; x = pc[i].w; continue; }
+    var a = x === 0 ? pc[i].w : x + pc[i].blanc + pc[i].w;
+    if (x > 0 && a > w + 0.01) { n++; x = pc[i].w; } else x = a;
+  }
+  return n;
+}
+function CelluleGloutonne(el) {
+  this.el = el; this.pad = boiteCellule(el);
+  this.pc = piecesGlouton(el);
+  this.npieces = this.pc.length; this.lig = new Map(); this.seuil = {};
+  var tot = 0; this.pc.forEach(function (p, i) { tot += (i ? p.blanc : 0) + p.w; });
+  this.total = tot; this.maxp = Math.max.apply(null, this.pc.map(function (p) { return p.w; }).concat([0]));
+}
+CelluleGloutonne.prototype.lignes = function (w) {
+  if (!this.npieces) return 1;
+  if (this.lig.has(w)) return this.lig.get(w);
+  var c = w - this.pad, r = c + 0.01 < this.maxp ? DEBORDE : retourGlouton(this.pc, c);
+  this.lig.set(w, r); return r;
+};
+CelluleGloutonne.prototype.largeur = function (n) {   // plus petite largeur à n lignes (0,01 px)
+  if (!(n in this.seuil)) {
+    var lo = this.maxp, hi = this.total;
+    if (retourGlouton(this.pc, lo) <= n) hi = lo;
+    else while (hi - lo > 0.01) { var mid = (lo + hi) / 2; if (retourGlouton(this.pc, mid) <= n) hi = mid; else lo = mid; }
+    this.seuil[n] = hi + this.pad;
+  }
+  return this.seuil[n];
+};
+CelluleGloutonne.prototype.morceau = function () { return this.maxp + this.pad; };
+CelluleGloutonne.prototype.uneLigne = function () { return this.total + this.pad; };
+CelluleGloutonne.prototype.seuils = function (bas, haut) {
+  var out = [];
+  for (var n = 1; n <= this.npieces; n++) {
+    var x = this.largeur(n);
+    if (x <= bas + EPS) break;
+    if (x <= haut + EPS) out.push(x);
+  }
+  return out;
+};
+
+// Largeurs posées : arrondies vers le haut (un seuil de cellule tombé au plus proche perd une
+// ligne, mesure du 2026-12-01), au pixel entier si la place le permet, sinon au 1/64 de pixel
+// (unité de mise en page du navigateur) ; jamais au-delà de D quand la largeur est bornée.
+function arrondir(w, D, borne) {
+  var s = function (v) { return v.reduce(function (a, b) { return a + b; }, 0); };
+  var c = w.map(function (x) { return Math.ceil(x - 1e-6); });
+  if (!borne || s(c) <= D + EPS) return c;
+  c = w.map(function (x) { return Math.ceil(x * 64) / 64 + 1 / 64; });
+  if (s(c) <= D + EPS) return c;
+  var reste = Math.max(0, D - s(w)) / w.length;
+  return w.map(function (x) { return x + reste; });
+}
+
+/* ---- Pose ---- */
+// Le socle neutralise les <col> (« col{width:auto !important} ») : la largeur se pose sur les
+// cellules de la première rangée, en border-box, sous table-layout fixed. Les largeurs de
+// l'ancien colonnes.py ajuster (classe et colgroup « ajuste »), qu'une page écrite avant le 2026-12-01
+// peut encore porter, sont retirées le temps de la pose.
+function poserTableau(t, w, defilement) {
+  var tb = t.el, st = tb.style;
+  t.avant = {ajuste: tb.classList.contains('ajuste'), colgroup: tb.querySelector(':scope > colgroup.ajuste'),
+             layout: st.tableLayout, width: st.width, maxWidth: st.maxWidth,
+             cellules: [].map.call(tb.rows[0].cells, function (c) {
+               return [c.style.getPropertyValue('width'), c.style.getPropertyPriority('width'),
+                       c.style.getPropertyValue('box-sizing'), c.style.getPropertyPriority('box-sizing')];
+             })};
+  tb.classList.remove('ajuste');
+  if (t.avant.colgroup) t.avant.colgroup.remove();
+  [].forEach.call(tb.rows[0].cells, function (c, j) {
+    c.style.setProperty('box-sizing', 'border-box', 'important');
+    c.style.setProperty('width', w[j] + 'px', 'important');
+  });
+  st.tableLayout = 'fixed';
+  st.width = w.reduce(function (a, b) { return a + b; }, 0) + 'px';
+  if (defilement) {
+    st.maxWidth = 'none';
+    var cs = getComputedStyle(tb.parentElement);
+    if (!/auto|scroll/.test(cs.overflowX)) {        // conteneur qui ne défile pas : un cadre .scroll
+      var d = document.createElement('div'); d.className = 'scroll'; d.dataset.largeurs = '1';
+      tb.parentElement.insertBefore(d, tb); d.appendChild(tb);
+    }
+  }
+  t.pose = true;
+}
+function retirerTableau(t) {
+  if (!t.pose) return;
+  var tb = t.el, st = tb.style, a = t.avant;
+  [].forEach.call(tb.rows[0].cells, function (c, j) {
+    var v = a.cellules[j] || ['', '', '', ''];
+    if (v[0]) c.style.setProperty('width', v[0], v[1]); else c.style.removeProperty('width');
+    if (v[2]) c.style.setProperty('box-sizing', v[2], v[3]); else c.style.removeProperty('box-sizing');
+  });
+  st.tableLayout = a.layout; st.width = a.width; st.maxWidth = a.maxWidth;
+  if (a.ajuste) tb.classList.add('ajuste');
+  if (a.colgroup) tb.insertBefore(a.colgroup, tb.firstChild);
+  var p = tb.parentElement;
+  if (p.dataset && p.dataset.largeurs) { p.parentElement.insertBefore(tb, p); p.remove(); }
+  t.pose = false;
+}
+
+// Modèle des cellules d'un tableau, mesuré en place dans son état présent.
+function modeleTableau(tb) {
+  var cel = [].map.call(tb.rows, function (r) {
+    return [].map.call(r.cells, function (c) {
+      if (c.tagName === 'TH' && candidat(c)) {
+        var bruts = motsBruts(c), r0 = bruts.length ? regleEnFragments(bruts) : null;
+        var me = r0 ? mesureEntete(c, bruts) : null;
+        if (me) return new CelluleEntete(c, r0, me);
+      }
+      return new CelluleGloutonne(c);
+    });
+  });
+  var n = cel[0].length, mini = [], haut = [], pad = [];
+  for (var j = 0; j < n; j++) {
+    mini.push(Math.max.apply(null, cel.map(function (r) { return r[j].morceau(); })));
+    haut.push(Math.max(mini[j], Math.max.apply(null, cel.map(function (r) { return r[j].uneLigne(); }))));
+    pad.push(Math.max.apply(null, cel.map(function (r) { return r[j].pad; })));
+  }
+  var somme = mini.reduce(function (a, b) { return a + b; }, 0);
+  return {cel: cel, mini: mini, haut: haut, pad: pad, somme: somme};
+}
+
+function traiterTableaux() {
+  var t0 = performance.now(), rapport = [], entetes = new Map();
+  tableaux.forEach(retirerTableau);
+  if (!RG) RG = document.createRange();
+  void document.body.offsetHeight;    // la mise en page que le navigateur fait de toute façon
+  var t00 = performance.now();
+  var travail = [];
+  // 1. Lire et calculer, tableau par tableau, sans rien écrire.
+  tableaux.forEach(function (t, it) {
+    var tb = t.el, rows = [].slice.call(tb.rows), x = {tableau: it};
+    rapport.push(x);
+    if (!rows.length || !tb.getClientRects().length) { x.ignore = 'vide'; return; }
+    var n = rows[0].cells.length;
+    if (rows.some(function (r) {
+      return r.cells.length !== n || [].some.call(r.cells, function (c) { return c.colSpan > 1 || c.rowSpan > 1; });
+    })) { x.ignore = 'fusion'; return; }
+    var t1 = performance.now(), p = tb.parentElement, cs = getComputedStyle(p);
+    var D = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - surplusTableau(tb);
+    x.D = Math.round(D);
+    if (D <= 0) { x.ignore = 'sans place'; return; }
+    var md = modeleTableau(tb), mode = md.somme > D + EPS ? 'defilement' : 'place';
+    var r;
+    try { r = rechercheLargeurs(md.cel, md.mini, md.haut, D, mode !== 'defilement'); }
+    catch (e) { x.ignore = 'recherche trop longue'; return; }
+    var w = arrondir(r.w, D, mode !== 'defilement');
+    x.mode = mode; x.F = r.F; x.noeuds = r.noeuds;
+    x.largeurs = w.map(function (v) { return Math.round(v * 100) / 100; });
+    x.pred = md.cel.map(function (rg) { return rg.map(function (c, j) { return c.lignes(w[j]); }); });
+    x.lignes = hauteurTableau(md.cel, w);
+    x.ms = performance.now() - t1;
+    travail.push({t: t, w: w, defilement: mode === 'defilement'});
+    md.cel.forEach(function (rg, i) {
+      rg.forEach(function (c) { if (c instanceof CelluleEntete) entetes.set(c.el, x.pred[i][rg.indexOf(c)]); });
+    });
+  });
+  // 2. Poser.
+  travail.forEach(function (a) { poserTableau(a.t, a.w, a.defilement); });
+  // entetes : en-tête coupé par la règle -> son nombre de lignes dans sa colonne posée
+  return {entetes: entetes, ms: performance.now() - t0, ms_mise_en_page: t00 - t0, ms_calcul: performance.now() - t00, tableaux: rapport};
+}
+
+function candidat(el) {
+  if (el.querySelector('br')) return false;            // coupe posée par l'auteur
+  var ws = getComputedStyle(el).whiteSpace;
+  return !(ws === 'nowrap' || ws === 'pre');
+}
+
+function appliquer() {
+  var t0 = performance.now();
+  // 1. Tout remettre tel que la page l'a écrit.
+  etats.forEach(function (e) { if (e.pose) { e.el.innerHTML = e.html; e.el.style.whiteSpace = e.ws; e.pose = false; } });
+  chaines.forEach(function (e) { if (e.pose) { e.el.innerHTML = e.html; e.pose = false; } });
+  // Largeurs des colonnes, avant de lire les en-têtes : ils se coupent dans leur colonne posée.
+  var lc = racine.__largeursInactif ? null : traiterTableaux();
+  var ch = traiterChaines();
+  // 2. Lire, sans rien écrire : lignes du navigateur, largeurs, place disponible.
+  var travail = [];
+  etats.forEach(function (e) {
+    var bruts = motsBruts(e.el);
+    if (bruts.length < 2) return;
+    var lu = lire(e.el, bruts), np = lc ? lc.entetes.get(e.el) : undefined;
+    if (!lu || (np === undefined ? lu.n < 2 : np < 2)) return;
+    travail.push({e: e, bruts: bruts, n: lu.n, w: lu.w, entier: lu.entier, larg: largeurContenu(e.el), np: np});
+  });
+  // 3. Couper à n lignes, poser.
+  var poses = 0, detail = [];
+  travail.forEach(function (w) {
+    var texte = w.bruts.map(function (x, i) { return (i && !x.colle ? ' ' : '') + x.t; }).join('');
+    var d = {texte: texte.slice(0, 60), n: w.n, larg: w.larg, issue: ''};
+    detail.push(d);
+    // indice du premier fragment brut de chaque morceau de la règle
+    var rf = regleEnFragments(w.bruts);
+    if (!rf) { d.issue = 'decoupage'; return; }   // découpage différent : ne rien toucher
+    var mm = rf.mm, debut = rf.debut;
+    // Un en-tête se mesure dans son rendu réel (mesureEntete : marges d'un code, aucune coupe
+    // dans un insécable), comme le calcul des largeurs qui a dimensionné sa colonne.
+    var me = w.e.el.tagName === 'TH' ? mesureEntete(w.e.el, w.bruts) : null;
+    var mesure = me ? mesureRegle(rf, me) : function (_t, i, j) { return w.w(debut[i], debut[j]); };
+    if (me) w.w = me.w;
+    // la place : la boîte, ou le plus long mot qui doit y tenir entier. Une colonne s'élargit
+    // à son plus long mot, celui de la règle compris (« 50 % » soudé, validé le 2026-11-07),
+    // et à sa largeur minimale a exactement sa largeur, au bruit sous-pixel près. Un titre
+    // ne s'élargit pas : seul le plus long mot que le navigateur y garde entier ; un mot que
+    // la règle soude plus large que la boîte (« température » — », 2026-11-07, la ligne
+    // poussait la boîte et la page débordait) laisse le titre au navigateur.
+    var f0 = 0, plancherRegle = null;
+    var plusLong = /^T[HD]$/.test(w.e.el.tagName)
+      ? Math.max.apply(null, mm.map(function (x) {   // le mot composé entier (2026-11-08)
+        var nf = x.split(' ').length + morceauxMots([x]).pieces.length - 1, a = f0;
+        f0 += nf; return w.w(a, f0);
+      }))
+      : w.entier;
+    // Un mot de 2 caractères ou moins ne reste jamais seul sur une ligne (2026-12-01) : une
+    // colonne s'élargit aussi à la plus petite largeur où la règle tient (« B à 50 % » sur une
+    // ligne), comme à son plus long mot.
+    if (/^T[HD]$/.test(w.e.el.tagName) && mm.some(function (x) { return visibles(x) <= COURTE; })) {
+      for (var kp = 1, np0 = morceauxMots(mm).pieces.length; kp <= np0; kp++) {
+        var cp = coupeEquilibree(mm, kp, mesure);
+        if (cp && cp.largeur < ENORME / 2) { plancherRegle = plancherRegle === null ? cp.largeur : Math.min(plancherRegle, cp.largeur); }
+      }
+      if (plancherRegle !== null) plusLong = Math.max(plusLong, plancherRegle);
+    }
+    // Le nombre de lignes : celui du navigateur, qui remplit chaque ligne au plus juste.
+    // Mais il a compté sur les mots non soudés : une colonne qu'un mot soudé élargit
+    // (« 50 ans ») prend le plus petit nombre de lignes qui tienne, au plus le sien (revue
+    // regle-ans-groupes-2026-11-08 : « Écart | à | la | base à | 50 ans », « à » et « la »
+    // tenaient ensemble). Ailleurs, moins de lignes ne « tiendrait » que par la tolérance
+    // ou une mesure qui ignore une marge (badge en fin de titre) : mesuré, ça débordait.
+    var elargie = /^T[HD]$/.test(w.e.el.tagName) && plusLong > w.larg + 0.5;
+    // (une ligne : un en-tête que la règle ne peut couper sans ligne courte, tenu entier)
+    var c = null, k0 = elargie ? 1 : w.n, k1 = w.n, lmax = Math.max(w.larg, plusLong) + 0.5;
+    // En-tête d'une colonne posée par le calcul des largeurs : la colonne ne s'élargit plus
+    // (table-layout fixed) ; la coupe est celle qui a dimensionné la colonne, à son nombre de
+    // lignes (le navigateur, qui coupe sans les soudures, peut en compter moins).
+    if (w.np !== undefined) { k0 = k1 = w.np; lmax = w.larg + 0.5; }
+    for (var k = k0; k <= k1 && !c; k++) {
+      c = coupeEquilibree(mm, k, mesure, {largeurMax: lmax});
+    }
+    if (!c) { d.issue = 'aucune coupe a n lignes'; return; }
+    d.k = c.lignes.length;
+    var coupes = c.bornes.slice(1, -1).map(function (b) { return debut[b]; });
+    if (coupes.some(function (x) { return !w.bruts[x].blanc && !w.bruts[x].colle; })) { d.issue = 'pas de blanc'; return; }
+    // de la fin vers le début : les positions des mots précédents restent justes. Après un
+    // trait d'union, le <br> s'insère sans rien retirer.
+    for (var x = coupes.length - 1; x >= 0; x--) {
+      var f = w.bruts[coupes[x]], b = f.blanc;
+      if (f.colle) { RG.setStart(f.dn, f.da); RG.collapse(true); }
+      else { RG.setStart(b[0], b[1]); RG.setEnd(b[0], b[2]); RG.deleteContents(); }
+      RG.insertNode(document.createElement('br'));
+    }
+    w.e.el.style.whiteSpace = 'nowrap';
+    w.e.pose = true; poses++; d.issue = 'pose';
+  });
+  racine.__coupure = {ms: performance.now() - t0, fin: performance.now(), traites: travail.length,
+                      poses: poses, detail: detail, chaines: ch};
+  if (lc) racine.__largeurs = lc;
+}
+
+function demarrer() {
+  racine.__coupureRelancer = appliquer;   // mesures et gardes
+  document.querySelectorAll(CIBLES).forEach(function (el) {
+    if (candidat(el)) etats.push({el: el, html: el.innerHTML, ws: el.style.whiteSpace, pose: false});
+  });
+  document.querySelectorAll(CHAINES).forEach(function (el) {
+    chaines.push({el: el, html: el.innerHTML, pose: false});
+  });
+  document.querySelectorAll(TABLES).forEach(function (el) { tableaux.push({el: el, pose: false}); });
+  appliquer();
+  var attente = null, larg = innerWidth;
+  addEventListener('resize', function () {
+    if (innerWidth === larg) return;
+    larg = innerWidth;
+    if (attente) cancelAnimationFrame(attente);
+    attente = requestAnimationFrame(function () { attente = null; appliquer(); });
+  });
+}
+
+if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(demarrer);
+else demarrer();
+})(typeof window !== 'undefined' ? window : this);
+</script></body></html>
